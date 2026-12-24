@@ -605,3 +605,17 @@ class RealBrowser(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PickerValue(unittest.TestCase):
+    """type.py on a date or time field stands in for the phone's picker."""
+
+    def test_formats(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "web"))
+        import browser
+        self.assertEqual(browser.picker_value("date", "01/12/2026"), "2026-12-01")
+        self.assertEqual(browser.picker_value("date", "2026-12-1"), "2026-12-01")
+        self.assertEqual(browser.picker_value("time", "7:00"), "07:00")
+        self.assertEqual(browser.picker_value("time", "19h"), "19:00")
+        self.assertEqual(browser.picker_value("datetime-local", "01/12/2026 07:00"), "2026-12-01T07:00")
+        self.assertIsNone(browser.picker_value("date", "amanhã"))

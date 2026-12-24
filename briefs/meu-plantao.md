@@ -14,6 +14,13 @@ persona would, to reach your persona's `goal` (personas.json).
   date, choose whether the shifts are always at the same time or alternate day and
   night, and press "Confirmar". Then pick the drawing that looks like your schedule
   (24x72, 12x36 and others).
+- Date and time fields open the phone's own picker, which this browser does not
+  draw: tap the field, then type the date as `01/12/2026` or the time as `07:00`
+  with scripts/web/type.py. It fills the field as the picker would. Do not report
+  the missing picker as a bug.
+- To move down a long screen, if `scroll down` does not move it, swipe with the
+  finger from the bottom up (for example `swipe 180 520 180 160`). At the very top,
+  pulling the screen down reloads the app on purpose (pull to refresh).
 - A box "Instale o Meu Plantão" may appear: you cannot install here, press "Entendi".
 - The bottom bar has four tabs: Ajustes, Calendário, Ganhos, Horas.
   Tap a day in the calendar to mark an extra shift, a swap, an absence or a sick note.

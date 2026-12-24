@@ -111,6 +111,27 @@ def call(do, *args, timeout=90):
         raise SystemExit(f"the browser is not running ({e.__class__.__name__}): scripts/web/run_agent.sh starts it") from None
 
 
+PICKER_TYPES = {"date": "a date such as 01/12/2026 or 2026-12-01", "time": "a time such as 07:00",
+                "month": "a month such as 12/2026", "datetime-local": "a date and time such as 01/12/2026 07:00"}
+
+
+def picker_value(kind, text):
+    """What the phone's picker would put in a date or time field, from 01/12/2026, 2026-12-01, 7:00 or 7h."""
+    t = text.strip()
+    d = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})/(\d{1,2})/(\d{4})", t)
+    h = re.search(r"(\d{1,2})\s*(?::|h)\s*(\d{2})?(?!\d*[/-])", t[d.end():] if d else t)
+    day = (f"{d[1]}-{int(d[2]):02d}-{int(d[3]):02d}" if d[1] else f"{d[6]}-{int(d[5]):02d}-{int(d[4]):02d}") if d else None
+    hour = f"{int(h[1]):02d}:{h[2] or '00'}" if h and int(h[1]) < 24 else None
+    if kind == "date":
+        return day
+    if kind == "time":
+        return hour
+    if kind == "month":
+        m = re.search(r"(\d{1,2})/(\d{4})|(\d{4})-(\d{1,2})", t)
+        return (f"{m[2]}-{int(m[1]):02d}" if m[1] else f"{m[3]}-{int(m[4]):02d}") if m else None
+    return f"{day}T{hour or '00:00'}" if day else None
+
+
 class Browser:
     """The persona's phone: one browser context, the newest tab in front."""
 
@@ -352,7 +373,13 @@ class Browser:
         p = self.page
         if not p.evaluate(SELECT_FOCUSED_JS):
             return {"ok": False, "focused": False}
-        if a and a[0]:
+        kind = p.evaluate("() => (document.activeElement && document.activeElement.type) || ''")
+        if a and a[0] and kind in PICKER_TYPES:  # stands in for the phone's own date or time picker
+            value = picker_value(kind, a[0])
+            if value is None:
+                return {"ok": False, "focused": True, "error": f"a {kind} field takes {PICKER_TYPES[kind]}"}
+            p.locator(":focus").fill(value)
+        elif a and a[0]:
             p.keyboard.insert_text(a[0])
         else:
             p.keyboard.press("Backspace")
