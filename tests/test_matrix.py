@@ -260,8 +260,8 @@ class Personas(unittest.TestCase):
                 if "color_filter" in d:
                     self.assertIn(d["color_filter"], COLOR_FILTERS)
                 if "network" in d:
-                    self.assertEqual(p["platform"], "android")
-                    self.assertIn(d["network"], NETWORK_CONDITIONS)
+                    self.assertIn(p["platform"], ("android", "web"))
+                    self.assertIn(d["network"], NETWORK_CONDITIONS if p["platform"] == "android" else ("slow",))
                 if p["platform"] == "web":
                     # A Playwright device name (tests/test_web.py checks them when Playwright is installed)
                     self.assertTrue(d["emulate"] and d["name"])
