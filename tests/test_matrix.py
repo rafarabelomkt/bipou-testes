@@ -278,3 +278,23 @@ class Personas(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WebPhone(unittest.TestCase):
+    """zoom, cpu_slowdown and a slow network reach the web rows; bad values stop the plan."""
+
+    def test_web_phone_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            samples = [
+                {"id": "w_ok", "platform": "web", "device": {"zoom": 1.3, "cpu_slowdown": 6, "network": "slow"}},
+                {"id": "w_plain", "platform": "web", "device": {}},
+                {"id": "w_zoom", "platform": "web", "device": {"zoom": 9}},
+                {"id": "w_cpu", "platform": "web", "device": {"cpu_slowdown": "x"}},
+            ]
+            (Path(tmp) / "personas.json").write_text(json.dumps(samples), encoding="utf-8")
+            r = rows("web", "w_ok", cwd=tmp)[0]
+            self.assertEqual((r["zoom"], r["cpu_slowdown"], r["network"]), ("1.3", "6", "slow"))
+            r = rows("web", "w_plain", cwd=tmp)[0]
+            self.assertEqual((r["zoom"], r["cpu_slowdown"], r["network"]), ("1", "1", ""))
+            for pid in ("w_zoom", "w_cpu"):
+                self.assertNotEqual(matrix("web", pid, cwd=tmp).returncode, 0)

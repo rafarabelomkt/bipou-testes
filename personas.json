@@ -485,5 +485,141 @@
       "emulate": "iPhone 15 Pro Max",
       "theme": "light"
     }
+  },
+  {
+    "id": "rosa",
+    "platform": "web",
+    "profile": "Técnica de enfermagem num hospital público, 52 anos, fala português do Brasil. Trabalha 12x36 alternando um plantão de dia e um de noite. Usa letra grande no celular porque enxerga mal de perto e escreve com erros de português.",
+    "goal": "Cadastrar o hospital com a escala 12x36 alternando dia e noite, conferir no calendário se os dias batem e ver na aba Horas quantas horas noturnas fez no mês.",
+    "locale": "pt-BR",
+    "geo": [
+      -10.7027,
+      -48.408
+    ],
+    "device": {
+      "name": "Galaxy A55 com letra grande, Chrome (Chromium)",
+      "emulate": "Galaxy A55",
+      "theme": "light",
+      "zoom": 1.35
+    }
+  },
+  {
+    "id": "carlos",
+    "platform": "web",
+    "profile": "Policial penal num presídio estadual, 44 anos, fala português do Brasil. Faz 24x72 das 7h às 7h e recebe salário fixo com adicional noturno de 25%. Celular pequeno, dedos grossos, sem paciência.",
+    "goal": "Cadastrar o presídio com a escala 24x72, colocar o salário de 5.143 reais em Ganhos com adicional noturno de 25% e entender quanto o salário dá por plantão e por hora.",
+    "locale": "pt-BR",
+    "geo": [
+      -10.7027,
+      -48.408
+    ],
+    "device": {
+      "name": "iPhone SE, Safari (WebKit)",
+      "emulate": "iPhone SE",
+      "theme": "light"
+    }
+  },
+  {
+    "id": "edna",
+    "platform": "web",
+    "profile": "Técnica de enfermagem no SAMU (24x72) e vigilante noturna numa escola (12x36 só de noite), 39 anos, fala português do Brasil. Trabalha na saúde e na segurança e usa o celular no modo escuro.",
+    "goal": "Cadastrar os dois locais (SAMU e a escola), cada um com sua escala, ver se algum plantão bate no mesmo dia e, em Ganhos, escolher 'Os dois': salário do SAMU e o plantão da escola pago à parte.",
+    "locale": "pt-BR",
+    "geo": [
+      -10.7027,
+      -48.408
+    ],
+    "device": {
+      "name": "Pixel 7, Chrome (Chromium)",
+      "emulate": "Pixel 7",
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "sebastiao",
+    "platform": "web",
+    "profile": "Vigilante de uma empresa de segurança privada, 61 anos, fala português do Brasil. Faz 12x36 noturno das 19h às 7h. Celular simples e velho que trava e internet fraca. Digita com um dedo só, escreve tudo minúsculo e com erros, desiste se a tela demora.",
+    "goal": "Cadastrar a empresa com a escala 12x36 noturna, marcar uma dobra (plantão extra) no próximo sábado e ver se o extra aparece no calendário e em Ganhos.",
+    "locale": "pt-BR",
+    "geo": [
+      -10.7027,
+      -48.408
+    ],
+    "device": {
+      "name": "Moto G4 lento, internet fraca, Chrome (Chromium)",
+      "emulate": "Moto G4",
+      "theme": "light",
+      "cpu_slowdown": 6,
+      "network": "slow"
+    }
+  },
+  {
+    "id": "juliana",
+    "platform": "web",
+    "profile": "Médica plantonista, 33 anos, fala português do Brasil. Trabalha em três lugares: UPA (12x36), hospital regional (24h de domingo) e clínica particular. Recebe por plantão. Escreve rápido e bem, mexe no celular com facilidade e quer tudo certo.",
+    "goal": "Cadastrar os três locais, colocar o valor de cada plantão (UPA 1.200, hospital 2.400, clínica 900), lançar dois extras na UPA e abrir o extrato do mês para conferir as contas.",
+    "locale": "pt-BR",
+    "geo": [
+      -10.7027,
+      -48.408
+    ],
+    "device": {
+      "name": "iPhone 15 Pro Max, Safari (WebKit)",
+      "emulate": "iPhone 15 Pro Max",
+      "theme": "light"
+    }
+  },
+  {
+    "id": "wesley",
+    "platform": "web",
+    "profile": "Bombeiro militar, 36 anos, fala português do Brasil. Faz 24x72 no quartel e um bico de socorrista em eventos aos fins de semana. É daltônico (não distingue bem verde e vermelho).",
+    "goal": "Cadastrar o quartel e o bico de socorrista com cores diferentes e conseguir distinguir no calendário qual dia é de qual lugar, e trocar um plantão do quartel com um colega.",
+    "locale": "pt-BR",
+    "geo": [
+      -10.7027,
+      -48.408
+    ],
+    "device": {
+      "name": "Galaxy S24, Chrome (Chromium), daltônico",
+      "emulate": "Galaxy S24",
+      "theme": "light",
+      "color_filter": "deuteranopia"
+    }
+  },
+  {
+    "id": "marlene",
+    "platform": "web",
+    "profile": "Porteira de condomínio em escala 12x36 de dia, 64 anos, fala português do Brasil. Usa letra bem grande no iPhone antigo, lê devagar e tem medo de apertar errado e perder tudo.",
+    "goal": "Cadastrar o condomínio, marcar um atestado de dois dias e uma falta no mês, e conferir na aba Horas se o total do mês diminuiu.",
+    "locale": "pt-BR",
+    "geo": [
+      -10.7027,
+      -48.408
+    ],
+    "device": {
+      "name": "iPhone 8 com letra bem grande, Safari (WebKit)",
+      "emulate": "iPhone 8",
+      "theme": "light",
+      "zoom": 1.5,
+      "increase_contrast": true
+    }
+  },
+  {
+    "id": "thiago",
+    "platform": "web",
+    "profile": "Agente socioeducativo e operador de monitoramento de câmeras, 29 anos, fala português do Brasil. Curioso, mexe em tudo, tenta voltar, apagar e editar para ver se quebra. Celular antigo de tela pequena.",
+    "goal": "Passar por todas as abas (Ajustes, Calendário, Ganhos, Horas), editar o perfil, criar e apagar um segundo local, mudar a escala, voltar meses no calendário e recarregar a página para ver se algo se perde ou trava.",
+    "locale": "pt-BR",
+    "geo": [
+      -10.7027,
+      -48.408
+    ],
+    "device": {
+      "name": "Galaxy S5 tela pequena, Chrome (Chromium)",
+      "emulate": "Galaxy S5",
+      "theme": "light",
+      "cpu_slowdown": 3,
+      "reduce_motion": true
+    }
   }
 ]

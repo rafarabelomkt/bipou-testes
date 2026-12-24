@@ -22,6 +22,16 @@ if missing:
 other = [p for p in wanted if personas[p].get("platform", platform) != platform]
 if other:  # its device settings would be silently replaced by defaults
     raise SystemExit(f"Not {platform} personas: {other}. Put them in the other platform's list.")
+
+
+def web_number(pid, d, key, low, high):
+    """zoom (big text: the page drawn larger, as Chrome's text scaling does) or cpu_slowdown (a cheap phone)."""
+    v = d.get(key, 1)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not low <= v <= high:
+        raise SystemExit(f"{key} for {pid} must be a number from {low} to {high}, not {v!r}.")
+    return v
+
+
 rows = []
 for pid in wanted:
     p = personas[pid]
@@ -43,9 +53,9 @@ for pid in wanted:
     raw_network = d.get("network")
     network = "" if raw_network is None else raw_network
     if raw_network is not None and raw_network != "":
-        if platform != "android":
+        if platform == "ios" or (platform == "web" and raw_network != "slow"):
             raise SystemExit(
-                f"network is Android-only for now (persona {pid} is {platform})."
+                f"network is Android-only, except \"slow\" on web (persona {pid} is {platform})."
             )
         if not isinstance(raw_network, str) or raw_network not in NETWORK_CONDITIONS:
             raise SystemExit(
@@ -54,7 +64,9 @@ for pid in wanted:
             )
     if platform == "web":  # a mobile browser: Playwright device profile, see scripts/web/browser.py
         row.update({"emulate": d.get("emulate", "iPhone 15"), "device": d.get("name", d.get("emulate", "iPhone 15")),
-                    "reduce_motion": "true" if d.get("reduce_motion") else "false"})
+                    "reduce_motion": "true" if d.get("reduce_motion") else "false",
+                    "zoom": str(web_number(pid, d, "zoom", 1, 3)),
+                    "cpu_slowdown": str(web_number(pid, d, "cpu_slowdown", 1, 20)), "network": network})
     elif platform == "ios":
         row.update({"simulator": d.get("simulator", "iPhone 16"), "ios": str(d.get("ios", "18")),
                     "text_size": d.get("text_size", "large"),

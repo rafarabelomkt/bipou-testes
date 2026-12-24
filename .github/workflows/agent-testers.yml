@@ -623,6 +623,9 @@ jobs:
           THEME: ${{ matrix.theme }}
           INCREASE_CONTRAST: ${{ matrix.increase_contrast }}
           REDUCE_MOTION: ${{ matrix.reduce_motion }}
+          ZOOM: ${{ matrix.zoom }}
+          CPU_SLOWDOWN: ${{ matrix.cpu_slowdown }}
+          NETWORK: ${{ matrix.network }}
           COLOR_FILTER: ${{ matrix.color_filter }}
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}

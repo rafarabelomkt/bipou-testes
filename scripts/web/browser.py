@@ -120,6 +120,14 @@ class Browser:
         self.hosts = env.get("BLOCK_HOSTS", "").split()
         self.home = (urlsplit(env["WEB_URL"]).hostname or "").lower()
         self.events, self.pages, self.blocked_link = {}, [], False
+        zoom = float(env.get("ZOOM") or 1)
+        if zoom > 1:  # big text: fewer CSS pixels on the same screen, like Android's font and display size
+            device["viewport"] = {k: round(v / zoom) for k, v in device["viewport"].items()}
+            if "screen" in device:
+                device["screen"] = {k: round(v / zoom) for k, v in device["screen"].items()}
+            device["device_scale_factor"] = device.get("device_scale_factor", 1) * zoom
+        self.slowdown = float(env.get("CPU_SLOWDOWN") or 1) if self.engine == "chromium" else 1
+        self.slow_net = env.get("NETWORK") == "slow" and self.engine == "chromium"
         lat, _, lon = env.get("GEO", "48.8566,2.3522").partition(",")
         opts = dict(
             device,
@@ -193,6 +201,15 @@ class Browser:
 
     def _watch(self, page, opened=True):
         self.pages.append(page)
+        if self.slowdown > 1 or self.slow_net:  # a cheap phone: slower processor, slow mobile data
+            with contextlib.suppress(Exception):
+                cdp = self.context.new_cdp_session(page)
+                if self.slowdown > 1:
+                    cdp.send("Emulation.setCPUThrottlingRate", {"rate": self.slowdown})
+                if self.slow_net:
+                    cdp.send("Network.enable")
+                    cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 400,
+                             "downloadThroughput": 400 * 1024 / 8, "uploadThroughput": 400 * 1024 / 8})
         page.on("close", lambda p: p in self.pages and self.pages.remove(p))
         page.on("pageerror", lambda e: self.note(f"page error: {e}"))
         page.on("console", lambda m: m.type == "error" and self.note(f"console error: {m.text}"))
